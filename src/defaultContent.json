@@ -1,0 +1,352 @@
+{
+  "appTitle": "8-Week Anxiety Relief Challenge",
+  "appSubtitle": "Understand it. Regulate it. Release what's underneath it. Build their world back.",
+  "welcomeTitle": "Welcome to your 8-week journey",
+  "welcomeText": "This challenge is designed to help parents understand what may be happening underneath anxiety while giving children and teenagers practical tools they can use along the way.",
+  "weeks": [
+    {
+      "number": 1,
+      "title": "Understanding Anxiety",
+      "description": "What anxiety actually is and what may be happening in your child's mind and body.",
+      "parentLearning": {
+        "title": "Parent Learning",
+        "body": "Add this week's full parent lesson here."
+      },
+      "parentReflection": {
+        "title": "Parent Reflection & Action",
+        "body": "Add reflection questions, worksheets or parent action steps here."
+      },
+      "childLearning": {
+        "title": "Child / Teen Learning",
+        "body": "Add the shorter child or teen lesson here."
+      },
+      "somatic": {
+        "title": "Somatic Exercise",
+        "body": "Add instructions for this week's somatic or nervous-system regulation exercise here.",
+        "videoUrl": ""
+      },
+      "evergreenTapping": {
+        "title": "Evergreen Journal Tapping Session",
+        "body": "Add a short introduction to this week's evergreen tapping session here.",
+        "videoUrl": "",
+        "audioUrl": ""
+      },
+      "meditationTapping": {
+        "title": "Meditation + Tapping",
+        "body": "Add a description of this week's meditation or tapping meditation here.",
+        "videoUrl": "",
+        "audioUrl": ""
+      },
+      "frequencyMusic": {
+        "title": "Frequency Music",
+        "body": "Add a short note about how to use this week's music track.",
+        "audioUrl": ""
+      },
+      "smallStep": {
+        "title": "This Week's Small Step",
+        "body": "Add one manageable real-world action for this week."
+      }
+    },
+    {
+      "number": 2,
+      "title": "Understanding the Nervous System",
+      "description": "Learn the protective states underneath anxiety, shutdown and challenging behaviour.",
+      "parentLearning": {
+        "title": "Parent Learning",
+        "body": "Add this week's full parent lesson here."
+      },
+      "parentReflection": {
+        "title": "Parent Reflection & Action",
+        "body": "Add reflection questions, worksheets or parent action steps here."
+      },
+      "childLearning": {
+        "title": "Child / Teen Learning",
+        "body": "Add the shorter child or teen lesson here."
+      },
+      "somatic": {
+        "title": "Somatic Exercise",
+        "body": "Add instructions for this week's somatic or nervous-system regulation exercise here.",
+        "videoUrl": ""
+      },
+      "evergreenTapping": {
+        "title": "Evergreen Journal Tapping Session",
+        "body": "Add a short introduction to this week's evergreen tapping session here.",
+        "videoUrl": "",
+        "audioUrl": ""
+      },
+      "meditationTapping": {
+        "title": "Meditation + Tapping",
+        "body": "Add a description of this week's meditation or tapping meditation here.",
+        "videoUrl": "",
+        "audioUrl": ""
+      },
+      "frequencyMusic": {
+        "title": "Frequency Music",
+        "body": "Add a short note about how to use this week's music track.",
+        "audioUrl": ""
+      },
+      "smallStep": {
+        "title": "This Week's Small Step",
+        "body": "Add one manageable real-world action for this week."
+      }
+    },
+    {
+      "number": 3,
+      "title": "Becoming an Anxiety Detective",
+      "description": "Begin uncovering patterns, triggers, environments and experiences connected with anxiety.",
+      "parentLearning": {
+        "title": "Parent Learning",
+        "body": "Add this week's full parent lesson here."
+      },
+      "parentReflection": {
+        "title": "Parent Reflection & Action",
+        "body": "Add reflection questions, worksheets or parent action steps here."
+      },
+      "childLearning": {
+        "title": "Child / Teen Learning",
+        "body": "Add the shorter child or teen lesson here."
+      },
+      "somatic": {
+        "title": "Somatic Exercise",
+        "body": "Add instructions for this week's somatic or nervous-system regulation exercise here.",
+        "videoUrl": ""
+      },
+      "evergreenTapping": {
+        "title": "Evergreen Journal Tapping Session",
+        "body": "Add a short introduction to this week's evergreen tapping session here.",
+        "videoUrl": "",
+        "audioUrl": ""
+      },
+      "meditationTapping": {
+        "title": "Meditation + Tapping",
+        "body": "Add a description of this week's meditation or tapping meditation here.",
+        "videoUrl": "",
+        "audioUrl": ""
+      },
+      "frequencyMusic": {
+        "title": "Frequency Music",
+        "body": "Add a short note about how to use this week's music track.",
+        "audioUrl": ""
+      },
+      "smallStep": {
+        "title": "This Week's Small Step",
+        "body": "Add one manageable real-world action for this week."
+      }
+    },
+    {
+      "number": 4,
+      "title": "Finding What Sits Underneath",
+      "description": "Help your child notice emotions, sensations and worries without forcing them to explain.",
+      "parentLearning": {
+        "title": "Parent Learning",
+        "body": "Add this week's full parent lesson here."
+      },
+      "parentReflection": {
+        "title": "Parent Reflection & Action",
+        "body": "Add reflection questions, worksheets or parent action steps here."
+      },
+      "childLearning": {
+        "title": "Child / Teen Learning",
+        "body": "Add the shorter child or teen lesson here."
+      },
+      "somatic": {
+        "title": "Somatic Exercise",
+        "body": "Add instructions for this week's somatic or nervous-system regulation exercise here.",
+        "videoUrl": ""
+      },
+      "evergreenTapping": {
+        "title": "Evergreen Journal Tapping Session",
+        "body": "Add a short introduction to this week's evergreen tapping session here.",
+        "videoUrl": "",
+        "audioUrl": ""
+      },
+      "meditationTapping": {
+        "title": "Meditation + Tapping",
+        "body": "Add a description of this week's meditation or tapping meditation here.",
+        "videoUrl": "",
+        "audioUrl": ""
+      },
+      "frequencyMusic": {
+        "title": "Frequency Music",
+        "body": "Add a short note about how to use this week's music track.",
+        "audioUrl": ""
+      },
+      "smallStep": {
+        "title": "This Week's Small Step",
+        "body": "Add one manageable real-world action for this week."
+      }
+    },
+    {
+      "number": 5,
+      "title": "School, Friendships & Their World",
+      "description": "Look more closely at the parts of everyday life that may be contributing to anxiety.",
+      "parentLearning": {
+        "title": "Parent Learning",
+        "body": "Add this week's full parent lesson here."
+      },
+      "parentReflection": {
+        "title": "Parent Reflection & Action",
+        "body": "Add reflection questions, worksheets or parent action steps here."
+      },
+      "childLearning": {
+        "title": "Child / Teen Learning",
+        "body": "Add the shorter child or teen lesson here."
+      },
+      "somatic": {
+        "title": "Somatic Exercise",
+        "body": "Add instructions for this week's somatic or nervous-system regulation exercise here.",
+        "videoUrl": ""
+      },
+      "evergreenTapping": {
+        "title": "Evergreen Journal Tapping Session",
+        "body": "Add a short introduction to this week's evergreen tapping session here.",
+        "videoUrl": "",
+        "audioUrl": ""
+      },
+      "meditationTapping": {
+        "title": "Meditation + Tapping",
+        "body": "Add a description of this week's meditation or tapping meditation here.",
+        "videoUrl": "",
+        "audioUrl": ""
+      },
+      "frequencyMusic": {
+        "title": "Frequency Music",
+        "body": "Add a short note about how to use this week's music track.",
+        "audioUrl": ""
+      },
+      "smallStep": {
+        "title": "This Week's Small Step",
+        "body": "Add one manageable real-world action for this week."
+      }
+    },
+    {
+      "number": 6,
+      "title": "Avoidance & Building Confidence",
+      "description": "Understand the avoidance-relief cycle and begin taking manageable steps forward.",
+      "parentLearning": {
+        "title": "Parent Learning",
+        "body": "Add this week's full parent lesson here."
+      },
+      "parentReflection": {
+        "title": "Parent Reflection & Action",
+        "body": "Add reflection questions, worksheets or parent action steps here."
+      },
+      "childLearning": {
+        "title": "Child / Teen Learning",
+        "body": "Add the shorter child or teen lesson here."
+      },
+      "somatic": {
+        "title": "Somatic Exercise",
+        "body": "Add instructions for this week's somatic or nervous-system regulation exercise here.",
+        "videoUrl": ""
+      },
+      "evergreenTapping": {
+        "title": "Evergreen Journal Tapping Session",
+        "body": "Add a short introduction to this week's evergreen tapping session here.",
+        "videoUrl": "",
+        "audioUrl": ""
+      },
+      "meditationTapping": {
+        "title": "Meditation + Tapping",
+        "body": "Add a description of this week's meditation or tapping meditation here.",
+        "videoUrl": "",
+        "audioUrl": ""
+      },
+      "frequencyMusic": {
+        "title": "Frequency Music",
+        "body": "Add a short note about how to use this week's music track.",
+        "audioUrl": ""
+      },
+      "smallStep": {
+        "title": "This Week's Small Step",
+        "body": "Add one manageable real-world action for this week."
+      }
+    },
+    {
+      "number": 7,
+      "title": "Difficult Memories & Future Fears",
+      "description": "Work gently with past experiences, present worries and future 'what ifs'.",
+      "parentLearning": {
+        "title": "Parent Learning",
+        "body": "Add this week's full parent lesson here."
+      },
+      "parentReflection": {
+        "title": "Parent Reflection & Action",
+        "body": "Add reflection questions, worksheets or parent action steps here."
+      },
+      "childLearning": {
+        "title": "Child / Teen Learning",
+        "body": "Add the shorter child or teen lesson here."
+      },
+      "somatic": {
+        "title": "Somatic Exercise",
+        "body": "Add instructions for this week's somatic or nervous-system regulation exercise here.",
+        "videoUrl": ""
+      },
+      "evergreenTapping": {
+        "title": "Evergreen Journal Tapping Session",
+        "body": "Add a short introduction to this week's evergreen tapping session here.",
+        "videoUrl": "",
+        "audioUrl": ""
+      },
+      "meditationTapping": {
+        "title": "Meditation + Tapping",
+        "body": "Add a description of this week's meditation or tapping meditation here.",
+        "videoUrl": "",
+        "audioUrl": ""
+      },
+      "frequencyMusic": {
+        "title": "Frequency Music",
+        "body": "Add a short note about how to use this week's music track.",
+        "audioUrl": ""
+      },
+      "smallStep": {
+        "title": "This Week's Small Step",
+        "body": "Add one manageable real-world action for this week."
+      }
+    },
+    {
+      "number": 8,
+      "title": "Building Their World Back",
+      "description": "Bring everything together into a personalised plan for confidence, regulation and ongoing support.",
+      "parentLearning": {
+        "title": "Parent Learning",
+        "body": "Add this week's full parent lesson here."
+      },
+      "parentReflection": {
+        "title": "Parent Reflection & Action",
+        "body": "Add reflection questions, worksheets or parent action steps here."
+      },
+      "childLearning": {
+        "title": "Child / Teen Learning",
+        "body": "Add the shorter child or teen lesson here."
+      },
+      "somatic": {
+        "title": "Somatic Exercise",
+        "body": "Add instructions for this week's somatic or nervous-system regulation exercise here.",
+        "videoUrl": ""
+      },
+      "evergreenTapping": {
+        "title": "Evergreen Journal Tapping Session",
+        "body": "Add a short introduction to this week's evergreen tapping session here.",
+        "videoUrl": "",
+        "audioUrl": ""
+      },
+      "meditationTapping": {
+        "title": "Meditation + Tapping",
+        "body": "Add a description of this week's meditation or tapping meditation here.",
+        "videoUrl": "",
+        "audioUrl": ""
+      },
+      "frequencyMusic": {
+        "title": "Frequency Music",
+        "body": "Add a short note about how to use this week's music track.",
+        "audioUrl": ""
+      },
+      "smallStep": {
+        "title": "This Week's Small Step",
+        "body": "Add one manageable real-world action for this week."
+      }
+    }
+  ]
+}
