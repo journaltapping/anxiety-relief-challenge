@@ -142,3 +142,26 @@ textarea{resize:vertical;line-height:1.55}
 .uploaded-media-info small{display:block;margin-top:2px;color:#818795;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:360px}
 .media-block video{width:100%;border-radius:13px;background:#000;max-height:560px}
 @media(max-width:700px){.media-upload-grid{grid-template-columns:1fr}.uploaded-media-info small{max-width:210px}}
+
+
+/* Week overview -> individual lesson/activity navigation */
+.page-nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.nav-button{display:inline-flex;align-items:center;gap:6px;border:1px solid #d8d1c6;background:white;color:var(--navy);border-radius:10px;padding:10px 13px;font-size:13px;font-weight:800}
+.dashboard-nav{margin-left:auto}
+.overview-list{gap:14px}
+.overview-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px 24px;display:grid;grid-template-columns:50px 1fr;gap:16px;transition:.2s}
+.overview-card:hover{transform:translateY(-2px);box-shadow:0 10px 26px #1e2e4810}
+.overview-card h2{font-size:24px;margin:5px 0 11px}
+.overview-card-content{min-width:0}
+.open-item{display:inline-flex;align-items:center;gap:7px;color:var(--navy);font-size:13px;font-weight:800}
+.individual-item{margin-bottom:30px}
+.individual-item .section-content h1{font-size:40px;margin:7px 0 18px}
+.item-page>.page-nav:last-child{margin:8px 0 0}
+@media(max-width:700px){
+  .overview-card{grid-template-columns:44px 1fr;padding:19px 18px}
+  .overview-card h2{font-size:21px}
+  .dashboard-nav{margin-left:0}
+  .page-nav{align-items:stretch}
+  .nav-button{justify-content:center;flex:1 1 100%}
+  .individual-item .section-content h1{font-size:32px}
+}

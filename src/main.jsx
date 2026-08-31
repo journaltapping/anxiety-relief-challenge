@@ -144,10 +144,17 @@ function blockMeta(block) {
   return BLOCK_TYPES.find(x => x.value === block.kind) || BLOCK_TYPES[0]
 }
 
+function actionLabel(kind) {
+  return ({
+    lesson:'Open lesson', reflection:'Open reflection', somatic:'Start exercise',
+    tapping:'Open tapping session', meditation:'Open meditation', music:'Listen',
+    action:'Open small step', text:'Open'
+  })[kind] || 'Open'
+}
+
 function WeekPage() {
   const { number } = useParams()
   const { content, loading } = useContent()
-  const navigate = useNavigate()
   const [done, setDone] = useState(!!getProgress()[`week-${number}`])
 
   if (loading) return <Layout><div className="loading">Loading week…</div></Layout>
@@ -161,39 +168,78 @@ function WeekPage() {
   }
 
   return <Layout>
-    <main className="container lesson-page">
-      <button className="back-button" onClick={() => navigate('/')}><ChevronLeft size={18}/> Back to challenge</button>
+    <main className="container lesson-page week-overview-page">
+      <div className="page-nav"><Link className="nav-button" to="/"><ChevronLeft size={18}/> Return to Challenge Dashboard</Link></div>
       <div className="lesson-heading">
         <div className="eyebrow">WEEK {week.number}</div>
         <h1>{week.title}</h1>
         <p>{week.description}</p>
       </div>
 
-      <div className="section-list">
+      <div className="section-list overview-list">
         {(week.blocks || []).map((block, idx) => {
           const meta = blockMeta(block)
           const Icon = meta.icon
-          return <section className={"lesson-section audience-"+(block.audience||'both')} key={block.id || idx}>
+          const blockId = block.id || String(idx)
+          return <Link className={"overview-card audience-"+(block.audience||'both')} to={`/week/${week.number}/item/${encodeURIComponent(blockId)}`} key={blockId}>
             <div className="section-icon"><Icon size={22}/></div>
-            <div className="section-content">
+            <div className="overview-card-content">
               <div className="section-kicker">
                 {block.audience === 'parent' ? 'FOR THE PARENT' :
                  block.audience === 'child' ? 'FOR THE CHILD / TEEN' : 'FOR EVERYONE'}
               </div>
               <h2>{block.title || meta.label}</h2>
-              <LessonAudio audioUrl={block.lessonAudioUrl}/>
-              <div className="rich-text">
-                {String(block.body || '').split('\n').map((p,i)=><p key={i}>{p}</p>)}
-              </div>
-              <Media videoUrl={block.videoUrl} audioUrl={block.audioUrl}/>
+              <span className="open-item">{actionLabel(block.kind)} <span>→</span></span>
             </div>
-          </section>
+          </Link>
         })}
       </div>
 
       <button className={"complete-button "+(done?'complete':'')} onClick={toggleDone}>
         <CheckCircle2 size={20}/>{done ? 'Week completed' : 'Mark this week complete'}
       </button>
+    </main>
+  </Layout>
+}
+
+function ItemPage() {
+  const { number, blockId } = useParams()
+  const { content, loading } = useContent()
+  if (loading) return <Layout><div className="loading">Loading…</div></Layout>
+  const week = content.weeks.find(w => String(w.number) === String(number))
+  if (!week) return <Layout><main className="container"><p>Week not found.</p></main></Layout>
+  const decoded = decodeURIComponent(blockId || '')
+  const blocks = week.blocks || []
+  let block = blocks.find(b => String(b.id) === decoded)
+  if (!block && /^\d+$/.test(decoded)) block = blocks[Number(decoded)]
+  if (!block) return <Layout><main className="container"><p>Lesson not found.</p></main></Layout>
+  const meta = blockMeta(block)
+  const Icon = meta.icon
+
+  const Navigation = () => <div className="page-nav item-nav">
+    <Link className="nav-button" to={`/week/${week.number}`}><ChevronLeft size={18}/> Back to Week {week.number}</Link>
+    <Link className="nav-button dashboard-nav" to="/">Return to Challenge Dashboard</Link>
+  </div>
+
+  return <Layout>
+    <main className="container lesson-page item-page">
+      <Navigation/>
+      <section className={"lesson-section individual-item audience-"+(block.audience||'both')}>
+        <div className="section-icon"><Icon size={22}/></div>
+        <div className="section-content">
+          <div className="section-kicker">
+            {block.audience === 'parent' ? 'FOR THE PARENT' :
+             block.audience === 'child' ? 'FOR THE CHILD / TEEN' : 'FOR EVERYONE'}
+          </div>
+          <h1>{block.title || meta.label}</h1>
+          <LessonAudio audioUrl={block.lessonAudioUrl}/>
+          <div className="rich-text">
+            {String(block.body || '').split('\n').map((p,i)=><p key={i}>{p}</p>)}
+          </div>
+          <Media videoUrl={block.videoUrl} audioUrl={block.audioUrl}/>
+        </div>
+      </section>
+      <Navigation/>
     </main>
   </Layout>
 }
@@ -522,6 +568,7 @@ function App() {
     <Routes>
       <Route path="/" element={<Home/>}/>
       <Route path="/week/:number" element={<WeekPage/>}/>
+      <Route path="/week/:number/item/:blockId" element={<ItemPage/>}/>
       <Route path="/admin" element={<Admin/>}/>
     </Routes>
   </BrowserRouter>
