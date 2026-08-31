@@ -1,20 +1,31 @@
-import React, { useEffect, useMemo, useState } from 'react'
+
+import React, { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Routes, Route, Link, useParams, useNavigate } from 'react-router-dom'
-import { CheckCircle2, ChevronLeft, LockKeyhole, PlayCircle, Headphones, BookOpen, Heart, Sparkles, Settings, Save, LogOut, Music2 } from 'lucide-react'
+import {
+  CheckCircle2, ChevronLeft, PlayCircle, Headphones, BookOpen, Heart, Sparkles,
+  Settings, Save, LogOut, Music2, Plus, Trash2, GripVertical, FileText,
+  MoveUp, MoveDown
+} from 'lucide-react'
 import defaultContent from './defaultContent.json'
 import './styles.css'
 
-const SECTION_META = [
-  ['parentLearning','Parent Learning', BookOpen],
-  ['parentReflection','Parent Reflection & Action', Heart],
-  ['childLearning','Child / Teen Learning', Sparkles],
-  ['somatic','Somatic Exercise', PlayCircle],
-  ['evergreenTapping','Evergreen Journal Tapping', PlayCircle],
-  ['meditationTapping','Meditation + Tapping', Headphones],
-  ['frequencyMusic','Frequency Music', Music2],
-  ['smallStep',"This Week's Small Step", CheckCircle2],
+const BLOCK_TYPES = [
+  {value:'lesson', label:'Lesson', icon:BookOpen},
+  {value:'reflection', label:'Reflection / Worksheet', icon:Heart},
+  {value:'somatic', label:'Somatic Exercise', icon:Sparkles},
+  {value:'tapping', label:'Journal Tapping Session', icon:PlayCircle},
+  {value:'meditation', label:'Meditation + Tapping', icon:Headphones},
+  {value:'music', label:'Frequency Music', icon:Music2},
+  {value:'action', label:'Weekly Small Step', icon:CheckCircle2},
+  {value:'text', label:'Text / Notes', icon:FileText},
 ]
+
+function normalizeContent(data) {
+  if (!data || !Array.isArray(data.weeks)) return defaultContent
+  if (data.weeks.length && !data.weeks[0].blocks) return defaultContent
+  return data
+}
 
 function useContent() {
   const [content, setContent] = useState(defaultContent)
@@ -22,7 +33,7 @@ function useContent() {
   useEffect(() => {
     fetch('/api/content')
       .then(r => r.ok ? r.json() : defaultContent)
-      .then(setContent)
+      .then(d => setContent(normalizeContent(d)))
       .catch(() => setContent(defaultContent))
       .finally(() => setLoading(false))
   }, [])
@@ -64,6 +75,7 @@ function Home() {
 
   const completed = Object.values(progress).filter(Boolean).length
   const total = content.weeks.length
+
   return <Layout>
     <section className="hero">
       <div className="eyebrow">THE JOURNAL TAPPING METHOD™</div>
@@ -86,7 +98,9 @@ function Home() {
             <div className="week-number">WEEK {week.number}</div>
             <h3>{week.title}</h3>
             <p>{week.description}</p>
-            <div className="week-status">{done ? <><CheckCircle2 size={18}/> Completed</> : <>Open week <span>→</span></>}</div>
+            <div className="week-status">
+              {done ? <><CheckCircle2 size={18}/> Completed</> : <>Open week <span>→</span></>}
+            </div>
           </Link>
         })}
       </div>
@@ -105,9 +119,15 @@ function Media({videoUrl, audioUrl}) {
   }
   const embedUrl = embed(videoUrl)
   return <div className="media-block">
-    {videoUrl && (embedUrl ? <iframe src={embedUrl} title="Lesson video" allowFullScreen /> : <a className="media-button" href={videoUrl} target="_blank" rel="noreferrer"><PlayCircle/> Watch video</a>)}
+    {videoUrl && (embedUrl
+      ? <iframe src={embedUrl} title="Lesson video" allowFullScreen />
+      : <a className="media-button" href={videoUrl} target="_blank" rel="noreferrer"><PlayCircle/> Watch video</a>)}
     {audioUrl && <audio controls src={audioUrl} preload="none" />}
   </div>
+}
+
+function blockMeta(block) {
+  return BLOCK_TYPES.find(x => x.value === block.kind) || BLOCK_TYPES[0]
 }
 
 function WeekPage() {
@@ -115,6 +135,7 @@ function WeekPage() {
   const { content, loading } = useContent()
   const navigate = useNavigate()
   const [done, setDone] = useState(!!getProgress()[`week-${number}`])
+
   if (loading) return <Layout><div className="loading">Loading week…</div></Layout>
   const week = content.weeks.find(w => String(w.number) === String(number))
   if (!week) return <Layout><main className="container"><p>Week not found.</p></main></Layout>
@@ -133,26 +154,46 @@ function WeekPage() {
         <h1>{week.title}</h1>
         <p>{week.description}</p>
       </div>
+
       <div className="section-list">
-        {SECTION_META.map(([key,label,Icon], idx) => {
-          const section = week[key]
-          if (!section) return null
-          return <section className="lesson-section" key={key}>
+        {(week.blocks || []).map((block, idx) => {
+          const meta = blockMeta(block)
+          const Icon = meta.icon
+          return <section className={"lesson-section audience-"+(block.audience||'both')} key={block.id || idx}>
             <div className="section-icon"><Icon size={22}/></div>
             <div className="section-content">
-              <div className="section-kicker">{idx < 2 ? 'FOR THE PARENT' : idx === 2 ? 'FOR THE CHILD / TEEN' : 'PRACTICAL'}</div>
-              <h2>{section.title || label}</h2>
-              <div className="rich-text">{String(section.body || '').split('\n').map((p,i)=><p key={i}>{p}</p>)}</div>
-              <Media videoUrl={section.videoUrl} audioUrl={section.audioUrl}/>
+              <div className="section-kicker">
+                {block.audience === 'parent' ? 'FOR THE PARENT' :
+                 block.audience === 'child' ? 'FOR THE CHILD / TEEN' : 'FOR EVERYONE'}
+              </div>
+              <h2>{block.title || meta.label}</h2>
+              <div className="rich-text">
+                {String(block.body || '').split('\n').map((p,i)=><p key={i}>{p}</p>)}
+              </div>
+              <Media videoUrl={block.videoUrl} audioUrl={block.audioUrl}/>
             </div>
           </section>
         })}
       </div>
+
       <button className={"complete-button "+(done?'complete':'')} onClick={toggleDone}>
         <CheckCircle2 size={20}/>{done ? 'Week completed' : 'Mark this week complete'}
       </button>
     </main>
   </Layout>
+}
+
+function newBlock(kind='lesson') {
+  const meta = BLOCK_TYPES.find(x => x.value===kind) || BLOCK_TYPES[0]
+  return {
+    id: 'block-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),
+    title: meta.label,
+    kind,
+    audience: kind === 'reflection' ? 'parent' : 'child',
+    body:'',
+    videoUrl:'',
+    audioUrl:''
+  }
 }
 
 function Admin() {
@@ -167,7 +208,9 @@ function Admin() {
     const r = await fetch('/api/admin-content', {headers:{'x-admin-password':pwd}})
     const data = await r.json()
     if (!r.ok) throw new Error(data.error || 'Could not sign in')
-    setContent(data); setAuthed(true); sessionStorage.setItem('challengeAdminPassword', pwd)
+    setContent(normalizeContent(data))
+    setAuthed(true)
+    sessionStorage.setItem('challengeAdminPassword', pwd)
   }
 
   const login = async (e) => {
@@ -177,14 +220,50 @@ function Admin() {
 
   const updateTop = (key,value) => setContent(c => ({...c,[key]:value}))
   const updateWeek = (wi,key,value) => setContent(c => {
-    const weeks=[...c.weeks]; weeks[wi]={...weeks[wi],[key]:value}; return {...c,weeks}
+    const weeks=[...c.weeks]
+    weeks[wi]={...weeks[wi],[key]:value}
+    return {...c,weeks}
   })
-  const updateSection = (wi,sectionKey,field,value) => setContent(c => {
-    const weeks=[...c.weeks]; const w={...weeks[wi]}; w[sectionKey]={...w[sectionKey],[field]:value}; weeks[wi]=w; return {...c,weeks}
+  const updateBlock = (wi,bi,field,value) => setContent(c => {
+    const weeks=[...c.weeks]
+    const week={...weeks[wi]}
+    const blocks=[...(week.blocks||[])]
+    blocks[bi]={...blocks[bi],[field]:value}
+    week.blocks=blocks
+    weeks[wi]=week
+    return {...c,weeks}
+  })
+  const addBlock = (wi,kind='lesson') => setContent(c => {
+    const weeks=[...c.weeks]
+    const week={...weeks[wi]}
+    week.blocks=[...(week.blocks||[]),newBlock(kind)]
+    weeks[wi]=week
+    return {...c,weeks}
+  })
+  const deleteBlock = (wi,bi) => setContent(c => {
+    const weeks=[...c.weeks]
+    const week={...weeks[wi]}
+    const blocks=[...(week.blocks||[])]
+    blocks.splice(bi,1)
+    week.blocks=blocks
+    weeks[wi]=week
+    return {...c,weeks}
+  })
+  const moveBlock = (wi,bi,dir) => setContent(c => {
+    const weeks=[...c.weeks]
+    const week={...weeks[wi]}
+    const blocks=[...(week.blocks||[])]
+    const ni=bi+dir
+    if (ni<0 || ni>=blocks.length) return c
+    ;[blocks[bi],blocks[ni]]=[blocks[ni],blocks[bi]]
+    week.blocks=blocks
+    weeks[wi]=week
+    return {...c,weeks}
   })
 
   const save = async () => {
-    setSaving(true); setMessage('')
+    setSaving(true)
+    setMessage('')
     try {
       const r = await fetch('/api/admin-content', {
         method:'POST',
@@ -194,7 +273,11 @@ function Admin() {
       const data=await r.json()
       if(!r.ok) throw new Error(data.error || 'Could not save')
       setMessage('Saved. Your public challenge has been updated.')
-    } catch(e){ setMessage(e.message) } finally { setSaving(false) }
+    } catch(e) {
+      setMessage(e.message)
+    } finally {
+      setSaving(false)
+    }
   }
 
   if (!authed) return <Layout>
@@ -202,7 +285,7 @@ function Admin() {
       <div className="welcome-card">
         <div className="eyebrow">PRIVATE AREA</div>
         <h1>Content Manager</h1>
-        <p>Use the admin password you set in Netlify to edit lessons, videos and audio links.</p>
+        <p>Use your Netlify admin password to edit lessons, videos and audio links.</p>
         <form onSubmit={login}>
           <label>Admin password<input type="password" value={password} onChange={e=>setPassword(e.target.value)} /></label>
           <button className="primary-button">Open Content Manager</button>
@@ -215,12 +298,21 @@ function Admin() {
   return <Layout>
     <main className="container admin-page">
       <div className="admin-toolbar">
-        <div><div className="eyebrow">PRIVATE AREA</div><h1>Content Manager</h1></div>
+        <div>
+          <div className="eyebrow">PRIVATE AREA</div>
+          <h1>Content Manager</h1>
+        </div>
         <div className="toolbar-buttons">
-          <button className="secondary-button" onClick={()=>{sessionStorage.removeItem('challengeAdminPassword'); setAuthed(false)}}><LogOut size={17}/> Sign out</button>
-          <button className="primary-button" onClick={save} disabled={saving}><Save size={17}/>{saving?'Saving…':'Save changes'}</button>
+          <button className="secondary-button" onClick={()=>{
+            sessionStorage.removeItem('challengeAdminPassword')
+            setAuthed(false)
+          }}><LogOut size={17}/> Sign out</button>
+          <button className="primary-button" onClick={save} disabled={saving}>
+            <Save size={17}/>{saving?'Saving…':'Save changes'}
+          </button>
         </div>
       </div>
+
       {message && <div className="save-message">{message}</div>}
 
       <section className="admin-card">
@@ -231,34 +323,111 @@ function Admin() {
         <label>Welcome text<textarea rows="4" value={content.welcomeText} onChange={e=>updateTop('welcomeText',e.target.value)}/></label>
       </section>
 
-      {content.weeks.map((week,wi)=><details className="admin-week" key={week.number}>
-        <summary><span>Week {week.number}</span><strong>{week.title}</strong></summary>
-        <div className="admin-week-body">
-          <label>Week title<input value={week.title} onChange={e=>updateWeek(wi,'title',e.target.value)}/></label>
-          <label>Week description<textarea value={week.description} onChange={e=>updateWeek(wi,'description',e.target.value)}/></label>
-          {SECTION_META.map(([key,label])=>{
-            const s=week[key]||{}
-            return <div className="admin-section" key={key}>
-              <h3>{label}</h3>
-              <label>Section heading<input value={s.title||''} onChange={e=>updateSection(wi,key,'title',e.target.value)}/></label>
-              <label>Lesson text<textarea rows="9" value={s.body||''} onChange={e=>updateSection(wi,key,'body',e.target.value)}/></label>
-              {['somatic','evergreenTapping','meditationTapping'].includes(key) && <label>Video URL<input placeholder="YouTube, Vimeo or video link" value={s.videoUrl||''} onChange={e=>updateSection(wi,key,'videoUrl',e.target.value)}/></label>}
-              {['evergreenTapping','meditationTapping','frequencyMusic'].includes(key) && <label>Audio URL<input placeholder="Direct MP3/M4A/audio URL" value={s.audioUrl||''} onChange={e=>updateSection(wi,key,'audioUrl',e.target.value)}/></label>}
+      {content.weeks.map((week,wi)=>
+        <details className="admin-week" key={week.number}>
+          <summary><span>Week {week.number}</span><strong>{week.title}</strong></summary>
+          <div className="admin-week-body">
+            <label>Week title<input value={week.title} onChange={e=>updateWeek(wi,'title',e.target.value)}/></label>
+            <label>Week description<textarea value={week.description} onChange={e=>updateWeek(wi,'description',e.target.value)}/></label>
+
+            <div className="admin-block-header">
+              <div>
+                <h3>Week content</h3>
+                <p>Add as many lessons and practical sections as you need.</p>
+              </div>
+              <button className="primary-button" onClick={()=>addBlock(wi,'lesson')}>
+                <Plus size={17}/> Add lesson
+              </button>
             </div>
-          })}
-        </div>
-      </details>)}
-      <div className="bottom-save"><button className="primary-button" onClick={save} disabled={saving}><Save size={17}/>{saving?'Saving…':'Save all changes'}</button></div>
+
+            {(week.blocks||[]).map((b,bi)=>{
+              const meta=blockMeta(b)
+              return <div className="admin-section flexible-block" key={b.id || bi}>
+                <div className="block-topline">
+                  <div className="drag-title">
+                    <GripVertical size={18}/>
+                    <strong>{bi+1}. {b.title || meta.label}</strong>
+                  </div>
+                  <div className="block-actions">
+                    <button className="icon-button" onClick={()=>moveBlock(wi,bi,-1)} disabled={bi===0} title="Move up">
+                      <MoveUp size={16}/>
+                    </button>
+                    <button className="icon-button" onClick={()=>moveBlock(wi,bi,1)} disabled={bi===(week.blocks||[]).length-1} title="Move down">
+                      <MoveDown size={16}/>
+                    </button>
+                    <button className="icon-button danger" onClick={()=>deleteBlock(wi,bi)} title="Delete">
+                      <Trash2 size={16}/>
+                    </button>
+                  </div>
+                </div>
+
+                <div className="field-grid">
+                  <label>Type
+                    <select value={b.kind||'lesson'} onChange={e=>updateBlock(wi,bi,'kind',e.target.value)}>
+                      {BLOCK_TYPES.map(t=><option key={t.value} value={t.value}>{t.label}</option>)}
+                    </select>
+                  </label>
+                  <label>Audience
+                    <select value={b.audience||'parent'} onChange={e=>updateBlock(wi,bi,'audience',e.target.value)}>
+                      <option value="parent">Parent</option>
+                      <option value="child">Child / Teen</option>
+                      <option value="both">Everyone</option>
+                    </select>
+                  </label>
+                </div>
+
+                <label>Section heading
+                  <input value={b.title||''} onChange={e=>updateBlock(wi,bi,'title',e.target.value)}/>
+                </label>
+
+                <label>Lesson / section text
+                  <textarea rows="10" value={b.body||''} onChange={e=>updateBlock(wi,bi,'body',e.target.value)}/>
+                </label>
+
+                <div className="field-grid">
+                  <label>Video URL
+                    <input placeholder="YouTube, Vimeo or video link" value={b.videoUrl||''} onChange={e=>updateBlock(wi,bi,'videoUrl',e.target.value)}/>
+                  </label>
+                  <label>Audio URL
+                    <input placeholder="Direct MP3/M4A/audio URL" value={b.audioUrl||''} onChange={e=>updateBlock(wi,bi,'audioUrl',e.target.value)}/>
+                  </label>
+                </div>
+              </div>
+            })}
+
+            <div className="quick-add-row">
+              <span>Quick add:</span>
+              {[
+                ['lesson','Lesson'],['reflection','Reflection'],['somatic','Somatic'],
+                ['tapping','Tapping'],['meditation','Meditation'],['music','Music'],
+                ['action','Small step'],['text','Text']
+              ].map(([kind,label])=>
+                <button key={kind} className="mini-add" onClick={()=>addBlock(wi,kind)}>
+                  <Plus size={14}/>{label}
+                </button>
+              )}
+            </div>
+          </div>
+        </details>
+      )}
+
+      <div className="bottom-save">
+        <button className="primary-button" onClick={save} disabled={saving}>
+          <Save size={17}/>{saving?'Saving…':'Save all changes'}
+        </button>
+      </div>
     </main>
   </Layout>
 }
 
 function App() {
-  return <BrowserRouter><Routes>
-    <Route path="/" element={<Home/>}/>
-    <Route path="/week/:number" element={<WeekPage/>}/>
-    <Route path="/admin" element={<Admin/>}/>
-  </Routes></BrowserRouter>
+  return <BrowserRouter>
+    <Routes>
+      <Route path="/" element={<Home/>}/>
+      <Route path="/week/:number" element={<WeekPage/>}/>
+      <Route path="/admin" element={<Admin/>}/>
+    </Routes>
+  </BrowserRouter>
 }
 
 createRoot(document.getElementById('root')).render(<App/>)
