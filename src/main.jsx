@@ -108,6 +108,14 @@ function Home() {
   </Layout>
 }
 
+function LessonAudio({audioUrl}) {
+  if (!audioUrl) return null
+  return <div className="lesson-audio">
+    <div className="lesson-audio-label"><Headphones size={20}/><span>Listen to this lesson</span></div>
+    <audio controls src={audioUrl} preload="none" />
+  </div>
+}
+
 function Media({videoUrl, audioUrl}) {
   if (!videoUrl && !audioUrl) return null
   const embed = (url) => {
@@ -167,6 +175,7 @@ function WeekPage() {
                  block.audience === 'child' ? 'FOR THE CHILD / TEEN' : 'FOR EVERYONE'}
               </div>
               <h2>{block.title || meta.label}</h2>
+              <LessonAudio audioUrl={block.lessonAudioUrl}/>
               <div className="rich-text">
                 {String(block.body || '').split('\n').map((p,i)=><p key={i}>{p}</p>)}
               </div>
@@ -191,6 +200,7 @@ function newBlock(kind='lesson') {
     kind,
     audience: kind === 'reflection' ? 'parent' : 'child',
     body:'',
+    lessonAudioUrl:'',
     videoUrl:'',
     audioUrl:''
   }
@@ -285,7 +295,7 @@ function Admin() {
       <div className="welcome-card">
         <div className="eyebrow">PRIVATE AREA</div>
         <h1>Content Manager</h1>
-        <p>Use your Netlify admin password to edit lessons, videos and audio links.</p>
+        <p>Use your Netlify admin password to edit lessons, lesson audio, videos and activity audio links.</p>
         <form onSubmit={login}>
           <label>Admin password<input type="password" value={password} onChange={e=>setPassword(e.target.value)} /></label>
           <button className="primary-button">Open Content Manager</button>
@@ -380,6 +390,11 @@ function Admin() {
                   <input value={b.title||''} onChange={e=>updateBlock(wi,bi,'title',e.target.value)}/>
                 </label>
 
+                <label className="lesson-audio-admin">Lesson audio — appears at the top
+                  <input placeholder="Direct MP3/M4A/audio URL" value={b.lessonAudioUrl||''} onChange={e=>updateBlock(wi,bi,'lessonAudioUrl',e.target.value)}/>
+                  <small>Optional. Add the spoken version of this lesson here. If left blank, no Listen to this lesson player will appear.</small>
+                </label>
+
                 <label>Lesson / section text
                   <textarea rows="10" value={b.body||''} onChange={e=>updateBlock(wi,bi,'body',e.target.value)}/>
                 </label>
@@ -388,8 +403,8 @@ function Admin() {
                   <label>Video URL
                     <input placeholder="YouTube, Vimeo or video link" value={b.videoUrl||''} onChange={e=>updateBlock(wi,bi,'videoUrl',e.target.value)}/>
                   </label>
-                  <label>Audio URL
-                    <input placeholder="Direct MP3/M4A/audio URL" value={b.audioUrl||''} onChange={e=>updateBlock(wi,bi,'audioUrl',e.target.value)}/>
+                  <label>Extra audio — appears after the text
+                    <input placeholder="Meditation, tapping, music or other audio URL" value={b.audioUrl||''} onChange={e=>updateBlock(wi,bi,'audioUrl',e.target.value)}/>
                   </label>
                 </div>
               </div>

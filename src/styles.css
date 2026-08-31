@@ -115,3 +115,10 @@ textarea{resize:vertical;line-height:1.55}
   .block-topline{align-items:flex-start}
   .drag-title strong{font-size:14px}
 }
+
+/* Spoken lesson audio shown before lesson text */
+.lesson-audio{margin:18px 0 24px;padding:16px 18px;background:#f5efe5;border:1px solid #ded1bc;border-radius:12px}
+.lesson-audio-label{display:flex;align-items:center;gap:9px;margin-bottom:11px;color:var(--navy);font-weight:800}
+.lesson-audio-label svg{color:var(--gold)}
+.lesson-audio audio{display:block;width:100%}
+.lesson-audio-admin small{display:block;margin-top:6px;color:#737b88;font-size:12px;line-height:1.45;font-weight:500}

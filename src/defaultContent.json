@@ -11,12 +11,13 @@
       "blocks": [
         {
           "id": "w1-lesson-57149",
-          "title": "Parent Learning \u2014 Lesson 1",
+          "title": "Parent Learning — Lesson 1",
           "kind": "lesson",
           "audience": "parent",
           "body": "Add this week's first parent lesson here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w1-reflection-21333",
@@ -25,7 +26,8 @@
           "audience": "parent",
           "body": "Add reflection questions, worksheet prompts or parent action steps here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w1-lesson-69243",
@@ -34,7 +36,8 @@
           "audience": "child",
           "body": "Add the shorter child or teen lesson here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w1-somatic-2780",
@@ -43,7 +46,8 @@
           "audience": "child",
           "body": "Add instructions for this week's somatic or nervous-system exercise here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w1-tapping-260",
@@ -52,7 +56,8 @@
           "audience": "child",
           "body": "Add a short introduction to this week's evergreen Journal Tapping session here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w1-meditation-38813",
@@ -61,7 +66,8 @@
           "audience": "child",
           "body": "Add a description of this week's meditation or tapping meditation here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w1-music-20533",
@@ -70,7 +76,8 @@
           "audience": "child",
           "body": "Add a short note about how to use this week's music track.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w1-action-99717",
@@ -79,7 +86,8 @@
           "audience": "child",
           "body": "Add one manageable real-world action for this week.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         }
       ]
     },
@@ -90,12 +98,13 @@
       "blocks": [
         {
           "id": "w2-lesson-36732",
-          "title": "Parent Learning \u2014 Lesson 1",
+          "title": "Parent Learning — Lesson 1",
           "kind": "lesson",
           "audience": "parent",
           "body": "Add this week's first parent lesson here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w2-reflection-25359",
@@ -104,7 +113,8 @@
           "audience": "parent",
           "body": "Add reflection questions, worksheet prompts or parent action steps here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w2-lesson-8550",
@@ -113,7 +123,8 @@
           "audience": "child",
           "body": "Add the shorter child or teen lesson here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w2-somatic-26041",
@@ -122,7 +133,8 @@
           "audience": "child",
           "body": "Add instructions for this week's somatic or nervous-system exercise here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w2-tapping-650",
@@ -131,7 +143,8 @@
           "audience": "child",
           "body": "Add a short introduction to this week's evergreen Journal Tapping session here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w2-meditation-18922",
@@ -140,7 +153,8 @@
           "audience": "child",
           "body": "Add a description of this week's meditation or tapping meditation here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w2-music-7093",
@@ -149,7 +163,8 @@
           "audience": "child",
           "body": "Add a short note about how to use this week's music track.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w2-action-19117",
@@ -158,7 +173,8 @@
           "audience": "child",
           "body": "Add one manageable real-world action for this week.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         }
       ]
     },
@@ -169,12 +185,13 @@
       "blocks": [
         {
           "id": "w3-lesson-37899",
-          "title": "Parent Learning \u2014 Lesson 1",
+          "title": "Parent Learning — Lesson 1",
           "kind": "lesson",
           "audience": "parent",
           "body": "Add this week's first parent lesson here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w3-reflection-98510",
@@ -183,7 +200,8 @@
           "audience": "parent",
           "body": "Add reflection questions, worksheet prompts or parent action steps here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w3-lesson-75594",
@@ -192,7 +210,8 @@
           "audience": "child",
           "body": "Add the shorter child or teen lesson here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w3-somatic-53788",
@@ -201,7 +220,8 @@
           "audience": "child",
           "body": "Add instructions for this week's somatic or nervous-system exercise here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w3-tapping-95308",
@@ -210,7 +230,8 @@
           "audience": "child",
           "body": "Add a short introduction to this week's evergreen Journal Tapping session here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w3-meditation-17755",
@@ -219,7 +240,8 @@
           "audience": "child",
           "body": "Add a description of this week's meditation or tapping meditation here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w3-music-43356",
@@ -228,7 +250,8 @@
           "audience": "child",
           "body": "Add a short note about how to use this week's music track.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w3-action-86161",
@@ -237,7 +260,8 @@
           "audience": "child",
           "body": "Add one manageable real-world action for this week.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         }
       ]
     },
@@ -248,12 +272,13 @@
       "blocks": [
         {
           "id": "w4-lesson-51708",
-          "title": "Parent Learning \u2014 Lesson 1",
+          "title": "Parent Learning — Lesson 1",
           "kind": "lesson",
           "audience": "parent",
           "body": "Add this week's first parent lesson here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w4-reflection-91097",
@@ -262,7 +287,8 @@
           "audience": "parent",
           "body": "Add reflection questions, worksheet prompts or parent action steps here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w4-lesson-25316",
@@ -271,7 +297,8 @@
           "audience": "child",
           "body": "Add the shorter child or teen lesson here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w4-somatic-91779",
@@ -280,7 +307,8 @@
           "audience": "child",
           "body": "Add instructions for this week's somatic or nervous-system exercise here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w4-tapping-94299",
@@ -289,7 +317,8 @@
           "audience": "child",
           "body": "Add a short introduction to this week's evergreen Journal Tapping session here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w4-meditation-44254",
@@ -298,7 +327,8 @@
           "audience": "child",
           "body": "Add a description of this week's meditation or tapping meditation here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w4-music-81347",
@@ -307,7 +337,8 @@
           "audience": "child",
           "body": "Add a short note about how to use this week's music track.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w4-action-57340",
@@ -316,7 +347,8 @@
           "audience": "child",
           "body": "Add one manageable real-world action for this week.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         }
       ]
     },
@@ -327,12 +359,13 @@
       "blocks": [
         {
           "id": "w5-lesson-34782",
-          "title": "Parent Learning \u2014 Lesson 1",
+          "title": "Parent Learning — Lesson 1",
           "kind": "lesson",
           "audience": "parent",
           "body": "Add this week's first parent lesson here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w5-reflection-18473",
@@ -341,7 +374,8 @@
           "audience": "parent",
           "body": "Add reflection questions, worksheet prompts or parent action steps here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w5-lesson-90442",
@@ -350,7 +384,8 @@
           "audience": "child",
           "body": "Add the shorter child or teen lesson here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w5-somatic-80",
@@ -359,7 +394,8 @@
           "audience": "child",
           "body": "Add instructions for this week's somatic or nervous-system exercise here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w5-tapping-2600",
@@ -368,7 +404,8 @@
           "audience": "child",
           "body": "Add a short introduction to this week's evergreen Journal Tapping session here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w5-meditation-20872",
@@ -377,7 +414,8 @@
           "audience": "child",
           "body": "Add a description of this week's meditation or tapping meditation here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w5-music-57776",
@@ -386,7 +424,8 @@
           "audience": "child",
           "body": "Add a short note about how to use this week's music track.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w5-action-49039",
@@ -395,7 +434,8 @@
           "audience": "child",
           "body": "Add one manageable real-world action for this week.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         }
       ]
     },
@@ -406,12 +446,13 @@
       "blocks": [
         {
           "id": "w6-lesson-7035",
-          "title": "Parent Learning \u2014 Lesson 1",
+          "title": "Parent Learning — Lesson 1",
           "kind": "lesson",
           "audience": "parent",
           "body": "Add this week's first parent lesson here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w6-reflection-62815",
@@ -420,7 +461,8 @@
           "audience": "parent",
           "body": "Add reflection questions, worksheet prompts or parent action steps here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w6-lesson-89275",
@@ -429,7 +471,8 @@
           "audience": "child",
           "body": "Add the shorter child or teen lesson here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w6-somatic-55738",
@@ -438,7 +481,8 @@
           "audience": "child",
           "body": "Add instructions for this week's somatic or nervous-system exercise here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w6-tapping-58258",
@@ -447,7 +491,8 @@
           "audience": "child",
           "body": "Add a short introduction to this week's evergreen Journal Tapping session here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w6-meditation-2997",
@@ -456,7 +501,8 @@
           "audience": "child",
           "body": "Add a description of this week's meditation or tapping meditation here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w6-music-72565",
@@ -465,7 +511,8 @@
           "audience": "child",
           "body": "Add a short note about how to use this week's music track.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w6-action-35533",
@@ -474,7 +521,8 @@
           "audience": "child",
           "body": "Add one manageable real-world action for this week.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         }
       ]
     },
@@ -485,12 +533,13 @@
       "blocks": [
         {
           "id": "w7-lesson-21786",
-          "title": "Parent Learning \u2014 Lesson 1",
+          "title": "Parent Learning — Lesson 1",
           "kind": "lesson",
           "audience": "parent",
           "body": "Add this week's first parent lesson here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w7-reflection-61175",
@@ -499,7 +548,8 @@
           "audience": "parent",
           "body": "Add reflection questions, worksheet prompts or parent action steps here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w7-lesson-72734",
@@ -508,7 +558,8 @@
           "audience": "child",
           "body": "Add the shorter child or teen lesson here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w7-somatic-94968",
@@ -517,7 +568,8 @@
           "audience": "child",
           "body": "Add instructions for this week's somatic or nervous-system exercise here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w7-tapping-92448",
@@ -526,7 +578,8 @@
           "audience": "child",
           "body": "Add a short introduction to this week's evergreen Journal Tapping session here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w7-meditation-74176",
@@ -535,7 +588,8 @@
           "audience": "child",
           "body": "Add a description of this week's meditation or tapping meditation here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w7-music-48575",
@@ -544,7 +598,8 @@
           "audience": "child",
           "body": "Add a short note about how to use this week's music track.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w7-action-60599",
@@ -553,7 +608,8 @@
           "audience": "child",
           "body": "Add one manageable real-world action for this week.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         }
       ]
     },
@@ -564,12 +620,13 @@
       "blocks": [
         {
           "id": "w8-lesson-2083",
-          "title": "Parent Learning \u2014 Lesson 1",
+          "title": "Parent Learning — Lesson 1",
           "kind": "lesson",
           "audience": "parent",
           "body": "Add this week's first parent lesson here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w8-reflection-39992",
@@ -578,7 +635,8 @@
           "audience": "parent",
           "body": "Add reflection questions, worksheet prompts or parent action steps here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w8-lesson-73901",
@@ -587,7 +645,8 @@
           "audience": "child",
           "body": "Add the shorter child or teen lesson here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w8-somatic-39310",
@@ -596,7 +655,8 @@
           "audience": "child",
           "body": "Add instructions for this week's somatic or nervous-system exercise here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w8-tapping-36790",
@@ -605,7 +665,8 @@
           "audience": "child",
           "body": "Add a short introduction to this week's evergreen Journal Tapping session here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w8-meditation-53571",
@@ -614,7 +675,8 @@
           "audience": "child",
           "body": "Add a description of this week's meditation or tapping meditation here.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w8-music-49742",
@@ -623,7 +685,8 @@
           "audience": "child",
           "body": "Add a short note about how to use this week's music track.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         },
         {
           "id": "w8-action-27643",
@@ -632,7 +695,8 @@
           "audience": "child",
           "body": "Add one manageable real-world action for this week.",
           "videoUrl": "",
-          "audioUrl": ""
+          "audioUrl": "",
+          "lessonAudioUrl": ""
         }
       ]
     }

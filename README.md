@@ -48,3 +48,12 @@ Version 2 changes the content structure from fixed sections to flexible content 
 The current placeholder structure is recreated in the new format.
 
 Your existing live site remains unchanged until you upload and commit these Version 2 files to GitHub.
+
+## Lesson audio at the top
+
+Every content block now has two separate audio fields:
+
+- **Lesson audio — appears at the top:** use this for the spoken version of a lesson. When a URL is added, visitors see a **Listen to this lesson** player directly under the lesson heading and before the written lesson begins. If the field is blank, no player is shown.
+- **Extra audio — appears after the text:** keep using this for meditations, tapping practices, frequency music or other supporting audio that belongs after the written section.
+
+Both fields accept a direct MP3, M4A or compatible browser-playable audio URL.
