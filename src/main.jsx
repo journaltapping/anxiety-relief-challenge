@@ -5,7 +5,7 @@ import { BrowserRouter, Routes, Route, Link, useParams, useNavigate } from 'reac
 import {
   CheckCircle2, ChevronLeft, PlayCircle, Headphones, BookOpen, Heart, Sparkles,
   Settings, Save, LogOut, Music2, Plus, Trash2, GripVertical, FileText,
-  MoveUp, MoveDown
+  MoveUp, MoveDown, UploadCloud, X, Film
 } from 'lucide-react'
 import defaultContent from './defaultContent.json'
 import './styles.css'
@@ -125,11 +125,17 @@ function Media({videoUrl, audioUrl}) {
     if (url.includes('vimeo.com/')) return url.replace('vimeo.com/','player.vimeo.com/video/')
     return null
   }
+  const isDirectVideo = (url) => {
+    if (!url) return false
+    return /\.(mp4|webm|mov|m4v)(\?|$)/i.test(url) || url.includes('/video/upload/')
+  }
   const embedUrl = embed(videoUrl)
   return <div className="media-block">
     {videoUrl && (embedUrl
       ? <iframe src={embedUrl} title="Lesson video" allowFullScreen />
-      : <a className="media-button" href={videoUrl} target="_blank" rel="noreferrer"><PlayCircle/> Watch video</a>)}
+      : isDirectVideo(videoUrl)
+        ? <video controls src={videoUrl} preload="metadata" />
+        : <a className="media-button" href={videoUrl} target="_blank" rel="noreferrer"><PlayCircle/> Watch video</a>)}
     {audioUrl && <audio controls src={audioUrl} preload="none" />}
   </div>
 }
@@ -204,6 +210,65 @@ function newBlock(kind='lesson') {
     videoUrl:'',
     audioUrl:''
   }
+}
+
+
+function UploadField({label, help, accept, value, onChange, password, kind='media'}) {
+  const [uploading, setUploading] = useState(false)
+  const [error, setError] = useState('')
+
+  const uploadFile = async (file) => {
+    if (!file) return
+    setUploading(true)
+    setError('')
+    try {
+      const signResponse = await fetch('/api/media-upload', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json','x-admin-password': password},
+        body: JSON.stringify({
+          fileName: file.name,
+          contentType: file.type || 'application/octet-stream',
+          size: file.size,
+          kind
+        })
+      })
+      const signed = await signResponse.json()
+      if (!signResponse.ok) throw new Error(signed.error || 'Media uploads are not configured yet.')
+
+      const uploadResponse = await fetch(signed.uploadUrl, {
+        method: 'PUT',
+        headers: {'Content-Type': file.type || 'application/octet-stream'},
+        body: file
+      })
+      if (!uploadResponse.ok) throw new Error('The file could not be uploaded to Cloudflare R2.')
+      onChange(signed.mediaUrl)
+    } catch (e) {
+      setError(e.message || 'The file could not be uploaded.')
+    } finally {
+      setUploading(false)
+    }
+  }
+
+  return <div className="upload-field">
+    <label>{label}</label>
+    {value ? <div className="uploaded-media-card">
+      <div className="uploaded-media-info">
+        {kind === 'video' ? <Film size={18}/> : <Headphones size={18}/>}
+        <div><strong>File connected</strong><small>{value}</small></div>
+      </div>
+      <button type="button" className="icon-button danger" onClick={()=>onChange('')} title="Remove file"><X size={16}/></button>
+    </div> : null}
+    <div className="upload-actions">
+      <label className="upload-button">
+        <UploadCloud size={17}/>{uploading ? 'Uploading…' : value ? 'Replace file' : 'Choose file to upload'}
+        <input type="file" accept={accept} disabled={uploading} onChange={e=>uploadFile(e.target.files?.[0])}/>
+      </label>
+      <span className="or-text">or paste a URL</span>
+    </div>
+    <input className="url-fallback" placeholder={kind === 'video' ? 'YouTube, Vimeo or direct video URL' : 'Direct audio URL'} value={value||''} onChange={e=>onChange(e.target.value)}/>
+    {help && <small className="field-help">{help}</small>}
+    {error && <div className="upload-error">{error}</div>}
+  </div>
 }
 
 function Admin() {
@@ -295,7 +360,7 @@ function Admin() {
       <div className="welcome-card">
         <div className="eyebrow">PRIVATE AREA</div>
         <h1>Content Manager</h1>
-        <p>Use your Netlify admin password to edit lessons, lesson audio, videos and activity audio links.</p>
+        <p>Use your Netlify admin password to edit lessons and upload lesson audio, videos, meditations, tapping sessions and other media.</p>
         <form onSubmit={login}>
           <label>Admin password<input type="password" value={password} onChange={e=>setPassword(e.target.value)} /></label>
           <button className="primary-button">Open Content Manager</button>
@@ -390,22 +455,39 @@ function Admin() {
                   <input value={b.title||''} onChange={e=>updateBlock(wi,bi,'title',e.target.value)}/>
                 </label>
 
-                <label className="lesson-audio-admin">Lesson audio — appears at the top
-                  <input placeholder="Direct MP3/M4A/audio URL" value={b.lessonAudioUrl||''} onChange={e=>updateBlock(wi,bi,'lessonAudioUrl',e.target.value)}/>
-                  <small>Optional. Add the spoken version of this lesson here. If left blank, no Listen to this lesson player will appear.</small>
-                </label>
+                <UploadField
+                  label="Lesson audio — appears at the top"
+                  help="Optional. Upload the spoken version of this lesson. It will appear as ‘Listen to this lesson’ before the written text."
+                  accept="audio/*,.mp3,.m4a,.wav,.aac"
+                  value={b.lessonAudioUrl||''}
+                  onChange={value=>updateBlock(wi,bi,'lessonAudioUrl',value)}
+                  password={password}
+                  kind="audio"
+                />
 
                 <label>Lesson / section text
                   <textarea rows="10" value={b.body||''} onChange={e=>updateBlock(wi,bi,'body',e.target.value)}/>
                 </label>
 
-                <div className="field-grid">
-                  <label>Video URL
-                    <input placeholder="YouTube, Vimeo or video link" value={b.videoUrl||''} onChange={e=>updateBlock(wi,bi,'videoUrl',e.target.value)}/>
-                  </label>
-                  <label>Extra audio — appears after the text
-                    <input placeholder="Meditation, tapping, music or other audio URL" value={b.audioUrl||''} onChange={e=>updateBlock(wi,bi,'audioUrl',e.target.value)}/>
-                  </label>
+                <div className="media-upload-grid">
+                  <UploadField
+                    label="Video — appears after the text"
+                    help="Upload a video file directly, or paste a YouTube, Vimeo or direct video URL."
+                    accept="video/*,.mp4,.mov,.m4v,.webm"
+                    value={b.videoUrl||''}
+                    onChange={value=>updateBlock(wi,bi,'videoUrl',value)}
+                    password={password}
+                    kind="video"
+                  />
+                  <UploadField
+                    label="Extra audio — appears after the text"
+                    help="For meditations, tapping sessions, somatic practices, frequency music or any other supporting audio."
+                    accept="audio/*,.mp3,.m4a,.wav,.aac"
+                    value={b.audioUrl||''}
+                    onChange={value=>updateBlock(wi,bi,'audioUrl',value)}
+                    password={password}
+                    kind="audio"
+                  />
                 </div>
               </div>
             })}

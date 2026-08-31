@@ -122,3 +122,23 @@ textarea{resize:vertical;line-height:1.55}
 .lesson-audio-label svg{color:var(--gold)}
 .lesson-audio audio{display:block;width:100%}
 .lesson-audio-admin small{display:block;margin-top:6px;color:#737b88;font-size:12px;line-height:1.45;font-weight:500}
+
+/* Direct media uploads in Content Manager */
+.media-upload-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:4px}
+.upload-field{margin:15px 0}
+.upload-field>label{margin-bottom:7px}
+.upload-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:7px 0 9px}
+.upload-button{display:inline-flex;align-items:center;gap:8px;width:auto;margin:0;background:var(--navy);color:white;border-radius:9px;padding:10px 13px;font-weight:800;cursor:pointer}
+.upload-button input{display:none}
+.or-text{font-size:12px;color:#7a8290}
+.url-fallback{margin-top:0}
+.field-help{display:block;margin-top:7px;color:#737b88;font-size:12px;line-height:1.45;font-weight:500}
+.upload-error{margin-top:8px;padding:9px 11px;background:#fff0f0;border:1px solid #ebc4c4;color:#8d3f3f;border-radius:8px;font-size:13px}
+.uploaded-media-card{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #ded7cb;background:white;border-radius:10px;padding:10px 11px;margin-bottom:9px}
+.uploaded-media-info{display:flex;align-items:center;gap:9px;min-width:0}
+.uploaded-media-info svg{color:var(--gold);flex:0 0 auto}
+.uploaded-media-info div{min-width:0}
+.uploaded-media-info strong{display:block;font-size:13px}
+.uploaded-media-info small{display:block;margin-top:2px;color:#818795;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:360px}
+.media-block video{width:100%;border-radius:13px;background:#000;max-height:560px}
+@media(max-width:700px){.media-upload-grid{grid-template-columns:1fr}.uploaded-media-info small{max-width:210px}}
