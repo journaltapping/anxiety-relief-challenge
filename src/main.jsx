@@ -361,21 +361,33 @@ function Admin() {
     weeks[wi]=week
     return {...c,weeks}
   })
-  const addParentLesson = (wi) => setContent(c => {
-    const weeks=[...c.weeks]
-    const week={...weeks[wi]}
-    const blocks=[...(week.blocks||[])]
-    const lesson={...newBlock('lesson'), audience:'parent', title:'Parent Learning — New Lesson'}
-    // Keep parent lessons together: insert after the last existing parent lesson.
-    let insertAt=-1
-    blocks.forEach((block,index) => {
-      if (block.kind === 'lesson' && block.audience === 'parent') insertAt=index
-    })
-    blocks.splice(insertAt + 1, 0, lesson)
-    week.blocks=blocks
-    weeks[wi]=week
-    return {...c,weeks}
-  })
+  const addParentLesson = (wi) => {
+    setContent(prev => ({
+      ...prev,
+      weeks: prev.weeks.map((week, index) => {
+        if (index !== wi) return week
+
+        const blocks = [...(week.blocks || [])]
+        const lesson = {
+          ...newBlock('lesson'),
+          audience: 'parent',
+          title: 'Parent Learning — New Lesson'
+        }
+
+        // Add directly after the last existing parent lesson. If there are
+        // no parent lessons yet, place it at the start of the week's content.
+        let insertAt = -1
+        blocks.forEach((block, blockIndex) => {
+          if ((block.kind || 'lesson') === 'lesson' && (block.audience || 'parent') === 'parent') {
+            insertAt = blockIndex
+          }
+        })
+
+        blocks.splice(insertAt + 1, 0, lesson)
+        return { ...week, blocks }
+      })
+    }))
+  }
   const deleteBlock = (wi,bi) => setContent(c => {
     const weeks=[...c.weeks]
     const week={...weeks[wi]}
@@ -471,7 +483,7 @@ function Admin() {
                 <h3>Week content</h3>
                 <p>Add as many lessons and practical sections as you need.</p>
               </div>
-              <button className="primary-button" onClick={()=>addParentLesson(wi)}>
+              <button type="button" className="primary-button" onClick={()=>addParentLesson(wi)}>
                 <Plus size={17}/> Add lesson
               </button>
             </div>
